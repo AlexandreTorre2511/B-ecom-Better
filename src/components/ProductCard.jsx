@@ -4,12 +4,12 @@ import { formatPrice } from '../data/products';
 
 export const ProductCard = ({ product, variant = 'square' }) => {
   const { addItem } = useCart();
-  const href = `/produit/${product.slug}`;
+  const href = `/produit/${product.slug}/`;
   return (
     <article className={`card reveal card--${variant}`}>
       <div className="card__media">
         <Link to={href}>
-          <img src={product.image} alt={product.imageAlt} loading="lazy" />
+          <img src={product.image} alt={product.imageAlt} width={product.width} height={product.height} loading="lazy" />
         </Link>
         <button type="button" className="card__add" onClick={() => addItem(product)}>
           Ajout rapide

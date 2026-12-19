@@ -2,6 +2,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useCart } from '../context/CartContext';
 import { FREE_SHIPPING_THRESHOLD, formatPrice } from '../data/products';
+import { getSeo } from '../seo';
 import monogram from '../assets/monogramme-3eb-noir.png';
 import wordmark from '../assets/b-ecom-better-logo.png';
 
@@ -17,13 +18,13 @@ const Header = () => {
       <div className="header__inner">
         <nav aria-label="Menu" className="header__nav">
           <Link to="/#drop">Shop</Link>
-          <Link to="/produit/tshirt-bb-ts001">T-shirts</Link>
-          <Link to="/produit/sweat-bb-zh008">Sweats</Link>
-          <Link to="/produit/ensemble-veste-jogging">Ensembles</Link>
+          <Link to="/produit/t-shirt-bb-ts001/">T-shirts</Link>
+          <Link to="/produit/sweat-a-capuche-bb-zh008/">Sweats</Link>
+          <Link to="/produit/ensemble-veste-zippee-jogging/">Ensembles</Link>
           <Link to="/#accessoires">Accessoires</Link>
         </nav>
         <Link to="/" aria-label="Become Better, accueil" className="header__logo">
-          <img src={monogram} alt="Become Better" />
+          <img src={monogram} alt="Become Better" width="1200" height="417" />
         </Link>
         <div className="header__actions">
           <span className="header__shipping" aria-live="polite">
@@ -60,7 +61,7 @@ const Footer = () => (
       </nav>
       <div className="footer__copy muted">© 2026 Become Better</div>
     </div>
-    <img src={wordmark} alt="Become Better" className="footer__wordmark" />
+    <img src={wordmark} alt="Become Better" className="footer__wordmark" width="1600" height="396" loading="lazy" />
   </footer>
 );
 
@@ -72,6 +73,25 @@ const Toast = () => {
       {toast.name} ajouté au panier ({count})
     </div>
   );
+};
+
+const setMeta = (selector, attr, value) => {
+  const el = document.head.querySelector(selector);
+  if (el) el.setAttribute(attr, value);
+};
+
+/** Met à jour titre, description et URL canonique lors de la navigation côté client. */
+const SeoUpdater = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const seo = getSeo(pathname);
+    document.title = seo.title;
+    setMeta('meta[name="description"]', 'content', seo.description);
+    setMeta('link[rel="canonical"]', 'href', seo.canonical);
+    setMeta('meta[property="og:url"]', 'content', seo.canonical);
+    setMeta('meta[property="og:title"]', 'content', seo.title);
+  }, [pathname]);
+  return null;
 };
 
 const ScrollManager = () => {
@@ -89,8 +109,9 @@ const ScrollManager = () => {
 export const Layout = () => (
   <>
     <ScrollManager />
+    <SeoUpdater />
     <div className="intro" aria-hidden="true">
-      <img className="fade" src={monogram} alt="" />
+      <img className="fade" src={monogram} alt="" width="1200" height="417" />
     </div>
     <AnnouncementBar />
     <Header />

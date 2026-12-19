@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build --outDir dist/client && vite build --ssr src/entry-server.jsx --outDir dist/server && node prerender.js",
     "lint": "oxlint",
-    "preview": "vite preview",
-    "deploy": "vite build && gh-pages -d dist --nojekyll"
+    "preview": "vite preview --outDir dist/client",
+    "deploy": "npm run build && gh-pages -d dist/client --nojekyll"
   },
   "dependencies": {
     "react": "^19.3.1",

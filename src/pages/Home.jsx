@@ -21,11 +21,12 @@ const Section = ({ id, title, count, children }) => (
 export const Home = () => (
   <>
     <section className="hero">
-      <img className="fade" src={photoFace} alt="Deux hommes portant le T-shirt noir Become Better, monogramme brodé sur la poitrine" />
-      <img className="fade" style={{ animationDelay: '0.15s' }} src={photoDos} alt="Vue de dos du T-shirt noir, inscription B-ECOM BETTER entre les épaules" />
+      <h1 className="sr-only">Become Better, streetwear premium homme et unisexe</h1>
+      <img className="fade" src={photoFace} width="1086" height="1448" fetchPriority="high" alt="Deux hommes portant le T-shirt noir Become Better, monogramme brodé sur la poitrine" />
+      <img className="fade" style={{ animationDelay: '0.15s' }} src={photoDos} width="1086" height="1448" alt="Vue de dos du T-shirt noir, inscription B-ECOM BETTER entre les épaules" />
       <div className="hero__caption">
         <span>Drop 01 · Hiver 2026</span>
-        <Link to="/#drop" className="underline">Découvrir</Link>
+        <Link to="/#drop" className="underline">Découvrir le Drop 01</Link>
       </div>
     </section>
 
@@ -42,7 +43,7 @@ export const Home = () => (
     </Section>
 
     <section className="statement reveal">
-      <img src={monogram} alt="" aria-hidden="true" />
+      <img src={monogram} alt="" aria-hidden="true" width="1200" height="417" loading="lazy" />
       <p>
         Vêtements pensés pour durer.
         <br />

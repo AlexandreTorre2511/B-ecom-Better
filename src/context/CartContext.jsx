@@ -13,11 +13,19 @@ const readStoredCart = () => {
 };
 
 export const CartProvider = ({ children }) => {
-  const [items, setItems] = useState(readStoredCart);
+  const [items, setItems] = useState([]);
+  const loaded = useRef(false);
   const [toast, setToast] = useState(null);
   const timer = useRef();
 
+  // Lecture après le premier rendu pour que le HTML pré-rendu et le client coïncident.
   useEffect(() => {
+    setItems(readStoredCart());
+    loaded.current = true;
+  }, []);
+
+  useEffect(() => {
+    if (!loaded.current) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     } catch {

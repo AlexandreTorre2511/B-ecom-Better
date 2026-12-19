@@ -15,7 +15,7 @@ npm run dev
 npm run deploy
 ```
 
-La commande compile le site et pousse le résultat sur la branche `gh-pages`.
+La commande compile le site, génère une page HTML par article (pré-rendu), le sitemap et le robots.txt, puis pousse le résultat sur la branche `gh-pages`.
 Dans les réglages du dépôt (Settings > Pages), la source doit être la branche `gh-pages`, dossier `/ (root)`.
 
 ## Où modifier quoi
@@ -26,3 +26,11 @@ Dans les réglages du dépôt (Settings > Pages), la source doit être la branch
 - Accueil : `src/pages/Home.jsx`
 - Fiche produit : `src/pages/Product.jsx`
 - Images : `src/assets/`
+- Titres et descriptions SEO de chaque article : champs `seoTitle` et `seoDescription` dans `src/data/products.js`
+- Adresse du site (URL canonique, sitemap) : `src/config.js` et `base` dans `vite.config.js`
+
+## Pages générées
+
+- `/` accueil
+- `/produit/<slug>/` une page par article (9 au total)
+- `sitemap.xml`, `robots.txt`, `404.html`

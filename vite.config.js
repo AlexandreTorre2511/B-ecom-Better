@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Chemins relatifs : le site fonctionne tel quel sur GitHub Pages,
-// quel que soit le nom du dépôt.
+// Le site est servi par GitHub Pages sous /B-ecom-Better/.
+// Avec un nom de domaine, remplacer par '/' (et ORIGIN dans src/config.js).
 export default defineConfig({
   plugins: [react()],
-  base: './',
+  base: '/B-ecom-Better/',
 });

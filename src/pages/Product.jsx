@@ -56,13 +56,24 @@ const ProductDetail = ({ product }) => {
 
   return (
     <>
+      <nav aria-label="Fil d'Ariane" className="breadcrumb">
+        <ol>
+          <li><Link to="/">Accueil</Link></li>
+          <li>
+            <Link to={product.category === 'drop' ? '/#drop' : '/#accessoires'}>
+              {product.category === 'drop' ? 'Drop 01' : 'Accessoires'}
+            </Link>
+          </li>
+          <li aria-current="page">{product.name}</li>
+        </ol>
+      </nav>
       <div className="product">
         <div className="product__gallery">
-          <img className={`fade product__main product__main--${product.category}`} src={product.image} alt={product.imageAlt} />
+          <img className={`fade product__main product__main--${product.category}`} src={product.image} alt={product.imageAlt} width={product.width} height={product.height} fetchPriority="high" />
           {product.gallery && (
             <div className="product__thumbs">
               {product.gallery.map((g) => (
-                <img key={g.src} className="reveal" src={g.src} alt={g.alt} loading="lazy" />
+                <img key={g.src} className="reveal" src={g.src} alt={g.alt} width={g.width} height={g.height} loading="lazy" />
               ))}
             </div>
           )}
@@ -108,7 +119,7 @@ const ProductDetail = ({ product }) => {
       <section aria-labelledby="also-title" className="section">
         <div className="section__head">
           <h2 id="also-title">Tu aimeras aussi</h2>
-          <Link to="/" className="underline">Tout voir</Link>
+          <Link to="/" className="underline">Toute la collection</Link>
         </div>
         <div className="grid">
           {related.map((p) => (
